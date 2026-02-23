@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RTMapsDiagram version="4.8.0" EngineVersion="4.10" xmlns="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://schemas.intempora.com/RTMaps/2011/RTMapsFiles http://www.intempora.com/schemas/RTMaps/2011/RTMapsDiagram.xsd">
+  <RequiredPackages/>
+  <EngineProperties>
+    <Property LongName="Engine.startTimespeed" Type="1">1000</Property>
+    <Property LongName="Engine.startTime" Type="1">0</Property>
+    <Property LongName="Engine.session" Type="3"><![CDATA[unspecified]]></Property>
+    <Property LongName="Engine.recordingAtStart" Type="0">true</Property>
+    <Property LongName="Engine.recording" Type="0">true</Property>
+    <Property LongName="Engine.sequentialStart" Type="0">false</Property>
+    <Property LongName="Engine.shutdownTimeout" Type="1">10000000</Property>
+    <Property LongName="Engine.autoDetectStartTime" Type="0">true</Property>
+    <Property LongName="Engine.coreFunctionsToSaveInDiag" Type="4"><![CDATA[0|-1]]></Property>
+    <Property LongName="Engine.useUTCTimeReference" Type="0">false</Property>
+    <Property LongName="Engine.fastForwardThreshold" Type="1">2000</Property>
+    <Property LongName="Engine.fastRewindThreshold" Type="1">-2000</Property>
+    <Property LongName="Engine.priorityClass" Type="4"><![CDATA[3|0|Shared Time|Preemptive|Auto]]></Property>
+    <Property LongName="Engine.posixTimerThread" Type="4"><![CDATA[3|0|Auto|Timer Interval|Real Time Clock]]></Property>
+    <Property LongName="Engine.posixRealTimeClockIrqFrequency" Type="4"><![CDATA[4|0|1024|2048|4096|8192]]></Property>
+    <Property LongName="Engine.posixPreemptiveSchedulingPolicy" Type="4"><![CDATA[2|0|FIFO|Round Robin]]></Property>
+    <Property LongName="Engine.windowsUsePerformanceCounter" Type="0">true</Property>
+  </EngineProperties>
+  <ClocksManagement>
+    <Property LongName="ClocksManagement.activeClock" Type="4"><![CDATA[1|0|RTMaps_standard_clock]]></Property>
+  </ClocksManagement>
+  <Component InstanceName="Converter_Int32_UInt8" Model="numbers_converter" Version="1.1.3" x="272" y="16" z="0">
+    <Input LongName="Converter_Int32_UInt8.input" Name="input">
+      <Property LongName="Converter_Int32_UInt8.input.readerType" Type="1">0</Property>
+      <Property LongName="Converter_Int32_UInt8.input.subsampling" Type="1">1</Property>
+    </Input>
+    <Output LongName="Converter_Int32_UInt8.output" Name="output">
+      <Property LongName="Converter_Int32_UInt8.output.subsampling" Type="1">1</Property>
+      <Property LongName="Converter_Int32_UInt8.output.fifosize" Type="1">16</Property>
+      <Property LongName="Converter_Int32_UInt8.output.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="Converter_Int32_UInt8.outputType" Type="4"><![CDATA[10|6|Integer32|Integer64|Float32|Float64|Integer8|Integer16|UnsignedInteger8|UnsignedInteger16|UnsignedInteger32|UnsignedInteger64]]></Property>
+    <Property LongName="Converter_Int32_UInt8.threaded" Type="0">false</Property>
+    <Property LongName="Converter_Int32_UInt8.priority" Type="1">128</Property>
+    <Property LongName="Converter_Int32_UInt8.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="Event_Led" Model="Led" Version="3.0.5" x="528" y="216" z="0">
+    <Input LongName="Event_Led.input0" Name="input0">
+      <Property LongName="Event_Led.input0.readerType" Type="1">2</Property>
+      <Property LongName="Event_Led.input0.subsampling" Type="1">1</Property>
+    </Input>
+    <Property LongName="Event_Led.begin_guard" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="Event_Led.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+    <Property LongName="Event_Led.autoDirty" Type="0">true</Property>
+    <Property LongName="Event_Led.run" Type="0">true</Property>
+    <Property LongName="Event_Led.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
+    <Property LongName="Event_Led.moveable" Type="0">true</Property>
+    <Property LongName="Event_Led.hidden" Type="0">false</Property>
+    <Property LongName="Event_Led.title" Type="3"><![CDATA[]]></Property>
+    <Property LongName="Event_Led.x" Type="1">1541</Property>
+    <Property LongName="Event_Led.y" Type="1">1</Property>
+    <Property LongName="Event_Led.width" Type="1">370</Property>
+    <Property LongName="Event_Led.height" Type="1">399</Property>
+    <Property LongName="Event_Led.end_guard" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="Event_Led.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="Event_Led.vector_begin_config" Type="3" SubType="256"><![CDATA[Multiple Widgets Configuration]]></ReadOnlyProperty>
+    <Property LongName="Event_Led.numberOfWidgets" Type="1">1</Property>
+    <Property LongName="Event_Led.widgetLayout" Type="4"><![CDATA[2|0|Horizontal|Vertical]]></Property>
+    <Property LongName="Event_Led.showAdditionalTitles" Type="0">false</Property>
+    <Property LongName="Event_Led.guard_vector" Type="0" SubType="128">false</Property>
+    <ReadOnlyProperty LongName="Event_Led.vector_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="Event_Led.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+    <Property LongName="Event_Led.numberOfStates" Type="1">2</Property>
+    <Property LongName="Event_Led.colorState0" Type="1" SubType="4">0</Property>
+    <Property LongName="Event_Led.colorState1" Type="1" SubType="4">255</Property>
+    <ReadOnlyProperty LongName="Event_Led.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="Event_Led.threaded" Type="0">true</Property>
+    <Property LongName="Event_Led.priority" Type="1">128</Property>
+    <Property LongName="Event_Led.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="Event_Tx" Model="UDPSocket" Version="2.5.6" x="528" y="16" z="0">
+    <Input LongName="Event_Tx.input" Name="input">
+      <Property LongName="Event_Tx.input.readerType" Type="1">0</Property>
+      <Property LongName="Event_Tx.input.subsampling" Type="1">1</Property>
+    </Input>
+    <Property LongName="Event_Tx.Type" Type="4"><![CDATA[3|0|UDP|Broadcast|Multicast]]></Property>
+    <Property LongName="Event_Tx.RemotePort" Type="1">5000</Property>
+    <Property LongName="Event_Tx.RemoteIP" Type="3"><![CDATA[193.169.50.200]]></Property>
+    <Property LongName="Event_Tx.LocalPort" Type="1">-1</Property>
+    <Property LongName="Event_Tx.LocalIP" Type="3"><![CDATA[0.0.0.0]]></Property>
+    <Property LongName="Event_Tx.Family" Type="4"><![CDATA[3|1|Auto|IPv4|IPv6]]></Property>
+    <Property LongName="Event_Tx.EnableSend" Type="0">true</Property>
+    <Property LongName="Event_Tx.EnableRecv" Type="0">false</Property>
+    <Property LongName="Event_Tx.MaxMsgSize" Type="1">65535</Property>
+    <Property LongName="Event_Tx.OutputSenderAddress" Type="0">false</Property>
+    <Property LongName="Event_Tx.numberOfTries" Type="1">5</Property>
+    <Property LongName="Event_Tx.threaded" Type="0">true</Property>
+    <Property LongName="Event_Tx.priority" Type="1">128</Property>
+    <Property LongName="Event_Tx.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="Event_Viewer" Model="DataViewer" Version="2.0.13" x="528" y="112" z="0">
+    <Input LongName="Event_Viewer.input_0" Name="input_0">
+      <Property LongName="Event_Viewer.input_0.readerType" Type="1">4</Property>
+      <Property LongName="Event_Viewer.input_0.subsampling" Type="1">1</Property>
+    </Input>
+    <Property LongName="Event_Viewer.begin_guard" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="Event_Viewer.widget_begin_config" Type="3" SubType="256"><![CDATA[General Configuration]]></ReadOnlyProperty>
+    <Property LongName="Event_Viewer.autoDirty" Type="0">true</Property>
+    <Property LongName="Event_Viewer.run" Type="0">true</Property>
+    <Property LongName="Event_Viewer.alwaysOnTop" Type="4"><![CDATA[4|0|Only at run time|Only at design time|No|Both at run time and design time]]></Property>
+    <Property LongName="Event_Viewer.moveable" Type="0">true</Property>
+    <Property LongName="Event_Viewer.hidden" Type="0">false</Property>
+    <Property LongName="Event_Viewer.title" Type="3"><![CDATA[]]></Property>
+    <Property LongName="Event_Viewer.x" Type="1">1541</Property>
+    <Property LongName="Event_Viewer.y" Type="1">405</Property>
+    <Property LongName="Event_Viewer.width" Type="1">372</Property>
+    <Property LongName="Event_Viewer.height" Type="1">396</Property>
+    <Property LongName="Event_Viewer.end_guard" Type="0" SubType="128">true</Property>
+    <ReadOnlyProperty LongName="Event_Viewer.widget_end_config" Type="0" SubType="512">false</ReadOnlyProperty>
+    <ReadOnlyProperty LongName="Event_Viewer.specific_begin_config" Type="3" SubType="256"><![CDATA[Specific Configuration]]></ReadOnlyProperty>
+    <Property LongName="Event_Viewer.nbInputs" Type="1">1</Property>
+    <Property LongName="Event_Viewer.compactMode" Type="0">false</Property>
+    <Property LongName="Event_Viewer.showInfo" Type="0">true</Property>
+    <Property LongName="Event_Viewer.showData" Type="0">true</Property>
+    <Property LongName="Event_Viewer.showPrettyTimestamp" Type="0">true</Property>
+    <Property LongName="Event_Viewer.float32Format" Type="3"><![CDATA[%9g]]></Property>
+    <Property LongName="Event_Viewer.float64Format" Type="3"><![CDATA[%9g]]></Property>
+    <Property LongName="Event_Viewer.integer8Format" Type="3"><![CDATA[%d]]></Property>
+    <Property LongName="Event_Viewer.integer16Format" Type="3"><![CDATA[%d]]></Property>
+    <Property LongName="Event_Viewer.integer32Format" Type="3"><![CDATA[%I32d]]></Property>
+    <Property LongName="Event_Viewer.integer64Format" Type="3"><![CDATA[%I64d]]></Property>
+    <Property LongName="Event_Viewer.unsignedInteger8Format" Type="3"><![CDATA[%u]]></Property>
+    <Property LongName="Event_Viewer.unsignedInteger16Format" Type="3"><![CDATA[%u]]></Property>
+    <Property LongName="Event_Viewer.unsignedInteger32Format" Type="3"><![CDATA[%I32u]]></Property>
+    <Property LongName="Event_Viewer.unsignedInteger64Format" Type="3"><![CDATA[%I64u]]></Property>
+    <Property LongName="Event_Viewer.hexDisplay" Type="0">false</Property>
+    <Property LongName="Event_Viewer.internalState" Type="3" SubType="128"><![CDATA[238;124]]></Property>
+    <Property LongName="Event_Viewer.expandedState" Type="3" SubType="128"><![CDATA[1|Converter_Int32_UInt8.output;1|Info:Converter_Int32_UInt8.output;1|Data:Converter_Int32_UInt8.output]]></Property>
+    <ReadOnlyProperty LongName="Event_Viewer.specific_end_config" Type="0" SubType="512">true</ReadOnlyProperty>
+    <Property LongName="Event_Viewer.threaded" Type="0">true</Property>
+    <Property LongName="Event_Viewer.priority" Type="1">128</Property>
+    <Property LongName="Event_Viewer.autoStart" Type="0">true</Property>
+  </Component>
+  <Component InstanceName="Integer_Random_Generator" Model="Randint" Version="6.5" x="48" y="16" z="0">
+    <Output LongName="Integer_Random_Generator.outputInteger" Name="outputInteger">
+      <Property LongName="Integer_Random_Generator.outputInteger.subsampling" Type="1">1</Property>
+      <Property LongName="Integer_Random_Generator.outputInteger.fifosize" Type="1">16</Property>
+      <Property LongName="Integer_Random_Generator.outputInteger.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="Integer_Random_Generator.outputFloat" Name="outputFloat">
+      <Property LongName="Integer_Random_Generator.outputFloat.subsampling" Type="1">1</Property>
+      <Property LongName="Integer_Random_Generator.outputFloat.fifosize" Type="1">16</Property>
+      <Property LongName="Integer_Random_Generator.outputFloat.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="Integer_Random_Generator.outputAscii" Name="outputAscii">
+      <Property LongName="Integer_Random_Generator.outputAscii.subsampling" Type="1">1</Property>
+      <Property LongName="Integer_Random_Generator.outputAscii.fifosize" Type="1">16</Property>
+      <Property LongName="Integer_Random_Generator.outputAscii.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="Integer_Random_Generator.outputIntegerVector" Name="outputIntegerVector">
+      <Property LongName="Integer_Random_Generator.outputIntegerVector.subsampling" Type="1">1</Property>
+      <Property LongName="Integer_Random_Generator.outputIntegerVector.fifosize" Type="1">16</Property>
+      <Property LongName="Integer_Random_Generator.outputIntegerVector.periodic" Type="0">false</Property>
+    </Output>
+    <Output LongName="Integer_Random_Generator.outputFloatVector" Name="outputFloatVector">
+      <Property LongName="Integer_Random_Generator.outputFloatVector.subsampling" Type="1">1</Property>
+      <Property LongName="Integer_Random_Generator.outputFloatVector.fifosize" Type="1">16</Property>
+      <Property LongName="Integer_Random_Generator.outputFloatVector.periodic" Type="0">false</Property>
+    </Output>
+    <Property LongName="Integer_Random_Generator.period" Type="1">500000</Property>
+    <Property LongName="Integer_Random_Generator.max" Type="1">2</Property>
+    <Property LongName="Integer_Random_Generator.vectorSize" Type="1">1</Property>
+    <Property LongName="Integer_Random_Generator.threaded" Type="0">true</Property>
+    <Property LongName="Integer_Random_Generator.priority" Type="1">255</Property>
+    <Property LongName="Integer_Random_Generator.autoStart" Type="0">true</Property>
+  </Component>
+  <Connection Output="Integer_Random_Generator.outputInteger" Input="Converter_Int32_UInt8.input"/>
+  <Connection Output="Converter_Int32_UInt8.output" Input="Event_Led.input0"/>
+  <Connection Output="Converter_Int32_UInt8.output" Input="Event_Tx.input"/>
+  <Connection Output="Converter_Int32_UInt8.output" Input="Event_Viewer.input_0"/>
+  <RTBoardView ID="JavaStudio1.0">
+    <ConnectionShape InstanceName="Converter_Int32_UInt8.input" color="0"/>
+    <ConnectionShape InstanceName="DataViewer_1.input_0" color="0"/>
+    <ConnectionShape InstanceName="Event_Led.input0" color="0"/>
+    <ConnectionShape InstanceName="Event_Tx.input" color="0"/>
+    <ConnectionShape InstanceName="Event_Viewer.input_0" color="0"/>
+    <ConnectionShape InstanceName="SocketSender_1.input0" color="0"/>
+  </RTBoardView>
+</RTMapsDiagram>

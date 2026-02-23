@@ -1,0 +1,54 @@
+diff -x '.*' -ur a/nl80211.h b/nl80211.h
+--- a/nl80211.h	2021-04-02 15:07:06.919928388 +0200
++++ b/nl80211.h	2021-04-02 15:34:39.172959190 +0200
+@@ -890,6 +890,9 @@
+ 
+ 	NL80211_CMD_SET_QOS_MAP,
+ 
++        NL80211_CMD_JOIN_OCB,
++	NL80211_CMD_LEAVE_OCB,
++
+ 	/* add new commands above here */
+ 
+ 	/* used to define NL80211_CMD_MAX below */
+@@ -2007,6 +2010,7 @@
+ 	NL80211_IFTYPE_P2P_CLIENT,
+ 	NL80211_IFTYPE_P2P_GO,
+ 	NL80211_IFTYPE_P2P_DEVICE,
++        NL80211_IFTYPE_OCB,
+ 
+ 	/* keep last */
+ 	NUM_NL80211_IFTYPES,
+@@ -2535,6 +2539,7 @@
+ 	NL80211_RRF_NO_IR		= 1<<7,
+ 	__NL80211_RRF_NO_IBSS		= 1<<8,
+ 	NL80211_RRF_AUTO_BW		= 1<<11,
++        NL80211_RRF_OCB_ONLY		= 1<<17,
+ };
+ 
+ #define NL80211_RRF_PASSIVE_SCAN	NL80211_RRF_NO_IR
+diff -x '.*' -ur a/regdb.h b/regdb.h
+--- a/regdb.h	2021-04-02 15:07:06.919928388 +0200
++++ b/regdb.h	2021-04-02 15:35:17.893043497 +0200
+@@ -82,6 +82,7 @@
+ 	RRF_NO_IR		= 1<<7, /* do not initiate radiation */
+ 	__RRF_NO_IBSS		= 1<<8, /* old no-IBSS rule, maps to no-ir */
+ 	RRF_AUTO_BW		= 1<<11, /* Auto BW calculations */
++        RRF_OCB_ONLY		= 1<<17, /* OCB support for 802.11p */
+ };
+ 
+ #define RRF_NO_IR_ALL	(RRF_NO_IR | __RRF_NO_IBSS)
+diff -x '.*' -ur a/reglib.c b/reglib.c
+--- a/reglib.c	2021-04-02 15:07:06.919928388 +0200
++++ b/reglib.c	2021-04-02 15:35:59.925187734 +0200
+@@ -746,7 +746,9 @@
+ 		printf(", NO-IR");
+ 	if (rule->flags & RRF_AUTO_BW)
+ 		printf(", AUTO-BW");
+-
++	if (rule->flags & RRF_OCB_ONLY)
++		printf(", OCB-ONLY");
++ 
+ 	printf("\n");
+ }
+ 

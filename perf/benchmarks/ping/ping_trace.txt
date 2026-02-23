@@ -1,0 +1,31 @@
+user@apu1:~/11p/new_perf$ ping 192.168.0.200
+PING 192.168.0.200 (192.168.0.200) 56(84) bytes of data.
+64 bytes from 192.168.0.200: icmp_seq=1 ttl=64 time=1034 ms
+64 bytes from 192.168.0.200: icmp_seq=2 ttl=64 time=2.79 ms
+64 bytes from 192.168.0.200: icmp_seq=3 ttl=64 time=1.61 ms
+64 bytes from 192.168.0.200: icmp_seq=4 ttl=64 time=1.57 ms
+64 bytes from 192.168.0.200: icmp_seq=5 ttl=64 time=1.61 ms
+64 bytes from 192.168.0.200: icmp_seq=6 ttl=64 time=1.80 ms
+64 bytes from 192.168.0.200: icmp_seq=7 ttl=64 time=1.84 ms
+64 bytes from 192.168.0.200: icmp_seq=8 ttl=64 time=1.62 ms
+64 bytes from 192.168.0.200: icmp_seq=9 ttl=64 time=1.79 ms
+64 bytes from 192.168.0.200: icmp_seq=10 ttl=64 time=1.84 ms
+64 bytes from 192.168.0.200: icmp_seq=11 ttl=64 time=1.71 ms
+64 bytes from 192.168.0.200: icmp_seq=12 ttl=64 time=1.60 ms
+64 bytes from 192.168.0.200: icmp_seq=13 ttl=64 time=1.85 ms
+64 bytes from 192.168.0.200: icmp_seq=14 ttl=64 time=1.80 ms
+64 bytes from 192.168.0.200: icmp_seq=15 ttl=64 time=1.61 ms
+64 bytes from 192.168.0.200: icmp_seq=16 ttl=64 time=1.83 ms
+64 bytes from 192.168.0.200: icmp_seq=17 ttl=64 time=1.91 ms
+64 bytes from 192.168.0.200: icmp_seq=18 ttl=64 time=1.56 ms
+64 bytes from 192.168.0.200: icmp_seq=19 ttl=64 time=1.67 ms
+64 bytes from 192.168.0.200: icmp_seq=20 ttl=64 time=1.62 ms
+64 bytes from 192.168.0.200: icmp_seq=21 ttl=64 time=1.85 ms
+64 bytes from 192.168.0.200: icmp_seq=22 ttl=64 time=1.79 ms
+64 bytes from 192.168.0.200: icmp_seq=23 ttl=64 time=1.41 ms
+64 bytes from 192.168.0.200: icmp_seq=24 ttl=64 time=1.62 ms
+64 bytes from 192.168.0.200: icmp_seq=25 ttl=64 time=1.74 ms
+^C
+--- 192.168.0.200 ping statistics ---
+25 packets transmitted, 25 received, 0% packet loss, time 24073ms
+rtt min/avg/max/mdev = 1.413/43.062/1034.404/202.356 ms, pipe 2

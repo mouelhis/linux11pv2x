@@ -1,0 +1,16 @@
+\pgfplotsset{compat=1.14}
+\begin{tikzpicture}[font=\sffamily]
+  \begin{axis}[
+     width=10cm,height=7cm,
+     legend style={at={(0.99,0.85)},anchor=north east,nodes={scale=0.75}},
+     xlabel=RTT (ms),
+     ylabel=CDF (\%),
+     %smooth,
+     xtick distance={100},
+     scaled x ticks={base 10:-2},
+     xtick scale label code/.code={}
+   ] 
+\addplot[blue] table{../_data/v2i_4/cdf_rtt_fifo_pi-po_p_99_ath_p_90_s_342_i_30000_nostress.dat};
+\legend{Real-time}
+\end{axis}
+\end{tikzpicture}   
