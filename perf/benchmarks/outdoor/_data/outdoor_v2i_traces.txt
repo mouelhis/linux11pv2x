@@ -1,0 +1,114 @@
+user@apu1:~/11p/perf$ sudo ./rtt_ping -d 192.168.0.200 -r 5000 -y fifo -p 99 -s 232  -i 6000 -o 300 -g 3
+# /dev/cpu_dma_latency set to 0(us)
+# scheduling policy is SCHED_FIFO
+# priority is 99
+# frame size is 232
+# data size is 190
+## ping thread launched ...
+# ping socket created
+# connected to 192.168.0.200 ...
+# ping 192.168.0.200 on port 5000 each 10ms
+# rx pong from 192.168.0.200 on port 5000 
+
+# C is the number of received pongs 
+# PI is the ping index in NTP circular data table 
+# RTT is Round-Trip Time
+# Diff is the time delay between the ping rx and pong tx (used to compute RTT)
+# AL is the average latency = RTT/2
+# Min is the minimal value 
+# Act is the actual value 
+# Avg is the average value 
+# Max is the maximal value 
+
+C:6000 PI:5999 | RTT/AL :: Min:1311562/655781 Act:1368431 Avg:1364374/682187 Max:2118680/1059340 | Diff :: Act:26223
+
+## packet statistics
+0 lost from 6000 packets
+0 socket timeouts
+PDR: 100.00%
+
+## NTP clocks deviation approximation
+Min Delta (RTT): 1311562
+### The shorter the delay Delta (RTT) is, the better the precision with
+### which the deviation Theta between the ping & pong clocks is known ...
+
+NTP Theta (RT monotonic clocks deviation): 1307580905073
+
+
+
+
+user@apu1:~/11p/perf$ sudo ./rtt_ping -d 192.168.0.200 -r 5000 -y fifo -p 99 -s 232  -i 18000 -o 300 -g 3
+# /dev/cpu_dma_latency set to 0(us)
+# scheduling policy is SCHED_FIFO
+# priority is 99
+# frame size is 232
+# data size is 190
+## ping thread launched ...
+# ping socket created
+# connected to 192.168.0.200 ...
+# ping 192.168.0.200 on port 5000 each 10ms
+# rx pong from 192.168.0.200 on port 5000 
+
+# C is the number of received pongs 
+# PI is the ping index in NTP circular data table 
+# RTT is Round-Trip Time
+# Diff is the time delay between the ping rx and pong tx (used to compute RTT)
+# AL is the average latency = RTT/2
+# Min is the minimal value 
+# Act is the actual value 
+# Avg is the average value 
+# Max is the maximal value 
+
+C:18000 PI:17999 | RTT/AL :: Min:1294388/647194 Act:1356468 Avg:1386877/693438 Max:13716177/6858088 | Diff :: Act:27035
+
+## packet statistics
+0 lost from 18000 packets
+0 socket timeouts
+PDR: 100.00%
+
+## NTP clocks deviation approximation
+Min Delta (RTT): 1294388
+### The shorter the delay Delta (RTT) is, the better the precision with
+### which the deviation Theta between the ping & pong clocks is known ...
+
+NTP Theta (RT monotonic clocks deviation): 1307582546063
+
+
+
+
+
+user@apu1:~/11p/perf$ sudo ./rtt_ping -d 192.168.0.200 -r 5000 -y fifo -p 99 -s 232  -i 30000 -o 300 -g 3
+# /dev/cpu_dma_latency set to 0(us)
+# scheduling policy is SCHED_FIFO
+# priority is 99
+# frame size is 232
+# data size is 190
+## ping thread launched ...
+# ping socket created
+# connected to 192.168.0.200 ...
+# ping 192.168.0.200 on port 5000 each 10ms
+# rx pong from 192.168.0.200 on port 5000 
+
+# C is the number of received pongs 
+# PI is the ping index in NTP circular data table 
+# RTT is Round-Trip Time
+# Diff is the time delay between the ping rx and pong tx (used to compute RTT)
+# AL is the average latency = RTT/2
+# Min is the minimal value 
+# Act is the actual value 
+# Avg is the average value 
+# Max is the maximal value 
+
+C:28993 PI:29717 | RTT/AL :: Min:1309876/654938 Act:1719460 Avg:7522359/3761179 Max:569422288/284711144 | Diff :: Act:2662551
+
+## packet statistics
+725 lost from 29718 packets
+0 socket timeouts
+PDR: 97.56%
+
+## NTP clocks deviation approximation
+Min Delta (RTT): 1309876
+### The shorter the delay Delta (RTT) is, the better the precision with
+### which the deviation Theta between the ping & pong clocks is known ...
+
+NTP Theta (RT monotonic clocks deviation): 1307586292675

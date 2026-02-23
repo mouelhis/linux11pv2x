@@ -1,0 +1,17 @@
+\pgfplotsset{compat=1.14}
+\begin{tikzpicture}[font=\sffamily]
+  \begin{axis}[
+     width=10cm,height=7cm,
+     legend style={anchor=north east,nodes={scale=0.75}},
+     xlabel=RTT (ms),
+     ylabel=Samples,
+     %smooth,
+     xtick distance={100},
+     scaled x ticks={base 10:-2},
+     xtick scale label code/.code={}
+   ] 
+\addplot[blue] table{./data/rt/smp_rtt_fifo_pi-po-ath_p_99_s_342_i_1000_stress_fifo_p_50_pi-po.dat};
+\addplot[red,opacity=.85] table{./data/v/smp_rtt_fifo_pi-po_p_99_ath_int_s_342_i_1000_stress_fifo_p_50_pi-po.dat};
+\legend{Real-time,Voluntary}
+\end{axis} 
+\end{tikzpicture}   

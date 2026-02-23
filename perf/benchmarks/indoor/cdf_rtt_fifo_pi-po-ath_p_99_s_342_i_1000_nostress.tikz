@@ -1,0 +1,18 @@
+\pgfplotsset{compat=1.14}
+\begin{tikzpicture}[font=\sffamily]
+  \begin{axis}[
+     width=10cm,height=7cm,
+     legend style={anchor=north east,nodes={scale=0.75}},
+     xlabel=RTT (ms),
+     ylabel=CDF (\%),
+     %smooth,
+     xtick distance={100},
+     scaled x ticks={base 10:-2},
+     xtick scale label code/.code={}
+   ] 
+%\addplot[red] table{./data/v/cdf_rtt_fifo_pi-po-ath_p_99_s_342_i_1000_nostress.dat};
+\addplot[blue] table{./data/rt/cdf_rtt_fifo_pi-po-ath_s_342_p_99_i_1000_nostress.dat};
+%\legend{Voluntary, Real-time}
+\legend{Real-time}
+\end{axis}
+\end{tikzpicture}   
