@@ -1,0 +1,7 @@
+Panel,Kernel,CPU stress,Request-response policy,Iterations,Recorded RTTs,Unaccounted observations,Median RTT (ms),P99 RTT (ms),Largest recorded RTT bin (ms),RTT sigma (ms)
+Left,Voluntary (hard IRQ),None,SCHED_OTHER,1000,1000,0,1.51,1.57,2.08,0.036
+Left,PREEMPT_RT (IRQ 50),None,SCHED_OTHER,1000,1000,0,1.52,1.62,2.20,0.040
+Middle,Voluntary (hard IRQ),hackbench SCHED_OTHER,SCHED_OTHER,1000,1000,0,2.11,2.45,2.63,0.097
+Middle,PREEMPT_RT (IRQ 50),hackbench SCHED_OTHER,SCHED_OTHER,1000,1000,0,2.01,2.28,2.58,0.080
+Right,Voluntary (hard IRQ),hackbench SCHED_OTHER,SCHED_FIFO 99,1000,1000,0,2.08,2.56,5.51,0.192
+Right,PREEMPT_RT (IRQ 99),hackbench SCHED_OTHER,SCHED_FIFO 99,1000,1000,0,1.90,2.17,2.68,0.089

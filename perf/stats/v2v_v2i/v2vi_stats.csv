@@ -1,0 +1,3 @@
+Scenario,Packet size (bytes),IRQ priority label in filename,Iterations,Recorded RTTs,Unaccounted observations,Median RTT (ms),P99 RTT (ms),Largest recorded RTT bin (ms),RTT sigma (ms)
+V2V (left),232,50,36000,36000,0,1.34,1.39,5.20,0.061
+V2I (right),342,90,30000,29223,777,1.45,2.62,9.69,0.376
