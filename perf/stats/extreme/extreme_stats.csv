@@ -1,0 +1,7 @@
+Panel,Kernel,CPU stress,Iterations,Recorded RTTs,Unaccounted observations,Median RTT (ms),P99 RTT (ms),Largest recorded RTT bin (ms),RTT sigma (ms)
+Left,Voluntary (hard IRQ),None,1000,1000,0,1.45,1.51,2.05,0.032
+Left,PREEMPT_RT (IRQ 50),None,1000,1000,0,1.51,1.53,1.91,0.015
+Middle,Voluntary (hard IRQ),hackbench FIFO 50,1000,960,40,2.06,5.65,8.63,0.714
+Middle,PREEMPT_RT (IRQ 50),hackbench FIFO 50,1000,983,17,1.90,6.10,9.90,0.727
+Right,Voluntary (hard IRQ),hackbench FIFO 50,1000,960,40,2.06,5.65,8.63,0.714
+Right,PREEMPT_RT (IRQ 99),hackbench FIFO 50,1000,1000,0,1.69,2.19,9.13,0.550
