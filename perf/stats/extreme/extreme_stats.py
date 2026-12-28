@@ -49,7 +49,18 @@ def rank_value(counts, rank):
         accumulated += counts[index]
         if accumulated >= rank:
             return index * BIN_WIDTH_MS
-    raise ValueError("Rank is greater than observation count")
+    return math.inf  # unaccounted observation: lost or received after 10 ms
+
+
+def percent_within(counts, limit_ms):
+    """Percentage of all iterations with a recorded RTT below limit_ms."""
+    limit_bin = round(limit_ms / BIN_WIDTH_MS)
+    within = sum(count for index, count in counts.items() if index < limit_bin)
+    return 100 * within / ITERATIONS
+
+
+def format_rtt(value):
+    return ">10" if math.isinf(value) else f"{value:.2f}"
 
 
 def summarize(panel, kernel, stress, filename):
@@ -58,9 +69,12 @@ def summarize(panel, kernel, stress, filename):
     if not 0 < n <= ITERATIONS:
         raise ValueError(f"Unexpected observation count in {filename}: {n}")
 
-    median = (rank_value(counts, (n + 1) // 2) if n % 2
-              else (rank_value(counts, n // 2) + rank_value(counts, n // 2 + 1)) / 2)
-    p99 = rank_value(counts, math.ceil(0.99 * n))
+    # Median and P99 cover all iterations; unaccounted ones count as >10 ms.
+    median = (rank_value(counts, (ITERATIONS + 1) // 2) if ITERATIONS % 2
+              else (rank_value(counts, ITERATIONS // 2)
+                    + rank_value(counts, ITERATIONS // 2 + 1)) / 2)
+    p99 = rank_value(counts, math.ceil(0.99 * ITERATIONS))
+    # Largest bin and sigma cover recorded RTTs only.
     largest_bin = max(index for index, count in counts.items() if count) * BIN_WIDTH_MS
     mean = sum(index * BIN_WIDTH_MS * count for index, count in counts.items()) / n
     sigma = math.sqrt(sum(count * (index * BIN_WIDTH_MS - mean) ** 2
@@ -73,10 +87,13 @@ def summarize(panel, kernel, stress, filename):
         "Iterations": ITERATIONS,
         "Recorded RTTs": n,
         "Unaccounted observations": ITERATIONS - n,
-        "Median RTT (ms)": f"{median:.2f}",
-        "P99 RTT (ms)": f"{p99:.2f}",
+        "Median RTT (ms)": format_rtt(median),
+        "P99 RTT (ms)": format_rtt(p99),
         "Largest recorded RTT bin (ms)": f"{largest_bin:.2f}",
         "RTT sigma (ms)": f"{sigma:.3f}",
+        "Within 2 ms (%)": f"{percent_within(counts, 2):.1f}",
+        "Within 5 ms (%)": f"{percent_within(counts, 5):.1f}",
+        "Within 10 ms (%)": f"{percent_within(counts, 10):.1f}",
     }
 
 

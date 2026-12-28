@@ -15,8 +15,8 @@ BIN_WIDTH_MS = 0.01
 EXPERIMENTS = [
     ("V2V (left)", 232, 36000, 50,
      "smp_rtt_fifo_pi-po_p_99_ath_p_50_s_232_i_36000_nostress.dat"),
-    ("V2I (right)", 342, 30000, 90,
-     "smp_rtt_fifo_pi-po_p_99_ath_p_90_s_342_i_30000_nostress.dat"),
+    ("V2I (right)", 342, 30000, 99,
+     "smp_rtt_fifo_pi-po_p_99_ath_p_99_s_342_i_30000_nostress.dat"),
 ]
 
 
@@ -40,7 +40,18 @@ def ranked_rtt(counts, rank):
         total += counts[index]
         if total >= rank:
             return index * BIN_WIDTH_MS
-    raise ValueError("Rank exceeds number of recorded RTTs")
+    return math.inf  # unaccounted observation: lost or received after 10 ms
+
+
+def percent_within(counts, limit_ms, iterations):
+    """Percentage of all iterations with a recorded RTT below limit_ms."""
+    limit_bin = round(limit_ms / BIN_WIDTH_MS)
+    within = sum(count for index, count in counts.items() if index < limit_bin)
+    return 100 * within / iterations
+
+
+def format_rtt(value):
+    return ">10" if math.isinf(value) else f"{value:.2f}"
 
 
 def summarize(scenario, packet_size, iterations, irq_priority_label, filename):
@@ -49,10 +60,13 @@ def summarize(scenario, packet_size, iterations, irq_priority_label, filename):
     if not 0 < n <= iterations:
         raise ValueError(f"Invalid sample count for {filename}: {n}")
 
-    median = (ranked_rtt(counts, (n + 1) // 2)
-              if n % 2 else
-              (ranked_rtt(counts, n // 2) + ranked_rtt(counts, n // 2 + 1)) / 2)
-    p99 = ranked_rtt(counts, math.ceil(0.99 * n))
+    # Median and P99 cover all iterations; unaccounted ones count as >10 ms.
+    median = (ranked_rtt(counts, (iterations + 1) // 2)
+              if iterations % 2 else
+              (ranked_rtt(counts, iterations // 2)
+               + ranked_rtt(counts, iterations // 2 + 1)) / 2)
+    p99 = ranked_rtt(counts, math.ceil(0.99 * iterations))
+    # Largest bin and sigma cover recorded RTTs only.
     max_bin = max(i for i, count in counts.items() if count) * BIN_WIDTH_MS
     mean = sum(i * BIN_WIDTH_MS * count for i, count in counts.items()) / n
     sigma = math.sqrt(sum(count * (i * BIN_WIDTH_MS - mean) ** 2
@@ -64,10 +78,13 @@ def summarize(scenario, packet_size, iterations, irq_priority_label, filename):
         "Iterations": iterations,
         "Recorded RTTs": n,
         "Unaccounted observations": iterations - n,
-        "Median RTT (ms)": f"{median:.2f}",
-        "P99 RTT (ms)": f"{p99:.2f}",
+        "Median RTT (ms)": format_rtt(median),
+        "P99 RTT (ms)": format_rtt(p99),
         "Largest recorded RTT bin (ms)": f"{max_bin:.2f}",
         "RTT sigma (ms)": f"{sigma:.3f}",
+        "Within 2 ms (%)": f"{percent_within(counts, 2, iterations):.3f}",
+        "Within 5 ms (%)": f"{percent_within(counts, 5, iterations):.3f}",
+        "Within 10 ms (%)": f"{percent_within(counts, 10, iterations):.3f}",
     }
 
 
