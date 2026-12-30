@@ -1,4 +1,4 @@
-CC = gcc
+CC = gcc -fcommon
 LIBS = -lm -lncurses -lrt -lpthread
 FLAGS = -O3 -march=native -mtune=native -Wall 
 RM = rm -rf
